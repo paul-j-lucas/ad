@@ -29,12 +29,14 @@
 #include "color.h"
 #include "options.h"
 #include "unicode.h"
+#include "util.h"
 
 /// @cond DOXYGEN_IGNORE
 
 // standard
 #include <assert.h>
-#include <ctype.h>                      /* for islower(), toupper() */
+#include <ctype.h>                      /* for isprint() */
+#include <errno.h>
 #include <fcntl.h>                      /* for O_CREAT, O_RDONLY, O_WRONLY */
 #include <getopt.h>
 #include <inttypes.h>                   /* for PRIu64, etc. */
@@ -44,15 +46,16 @@
 #ifdef HAVE_LOCALE_H
 #include <locale.h>
 #endif /* HAVE_LOCALE_H */
+#include <stdbool.h>
 #include <stddef.h>                     /* for size_t */
-#include <stdio.h>                      /* for fdopen() */
+#include <stdint.h>
+#include <stdio.h>
 #include <stdlib.h>                     /* for exit() */
 #include <string.h>                     /* for str...() */
 #include <sys/stat.h>                   /* for fstat() */
 #include <sys/types.h>
 #include <sysexits.h>
 #include <unistd.h>                     /* for close(2), STDOUT_FILENO */
-#include <string.h>
 
 // Undefine these since they clash with our command-line options.
 #ifdef BIG_ENDIAN
@@ -137,7 +140,7 @@
 #define RSRC_FORK_PATH_SUFFIX     "/..namedfork/rsrc"
 #endif /* HAVE_RSRC_FORK */
 
-///////////////////////////////////////////////////////////////////////////////
+////////// enums //////////////////////////////////////////////////////////////
 
 /**
  * When to dump in UTF-8.
@@ -147,12 +150,16 @@ enum utf8_when {
   UTF8_ENCODING,                        ///< Dump in UTF-8 only if encoding is.
   UTF8_ALWAYS                           ///< Always dump in UTF-8.
 };
+
+////////// typedefs ///////////////////////////////////////////////////////////
+
 typedef enum utf8_when utf8_when_t;
+
+////////// extern variables ///////////////////////////////////////////////////
 
 /// @cond DOXYGEN_IGNORE
 /// Otherwise Doxygen generates two entries.
 
-// option extern variable definitions
 ad_debug_t      opt_ad_debug;
 ad_c_array_t    opt_c_array;
 color_when_t    opt_color_when = COLOR_NOT_FILE;
@@ -182,6 +189,8 @@ char8_t const  *opt_utf8_pad = UTF8_STR( "\xE2\x96\xA1" ); // 25A1 white square
 bool            opt_verbose;
 
 /// @endcond
+
+////////// local constants ////////////////////////////////////////////////////
 
 /**
  * Command-line options.
@@ -276,7 +285,8 @@ static char const *const OPTIONS_HELP[] = {
   [ COPT(VERSION) ] = "Print version and exit",
 };
 
-// local variable definitions
+////////// local variables ////////////////////////////////////////////////////
+
 static bool         opts_given[ 128 ];  ///< Table of options that were given.
 
 /**
@@ -287,7 +297,8 @@ static bool         opts_given[ 128 ];  ///< Table of options that were given.
  */
 static uint64_t     search_number;
 
-// local functions
+/////////// local functions ///////////////////////////////////////////////////
+
 static void         set_all_or_none( char const**, char const* );
 NODISCARD
 static char const*  opt_format( char, char[const], size_t ),
@@ -1275,10 +1286,11 @@ void options_init( int argc, char const *argv[] ) {
         goto invalid_opt;
 
       default:
-        if ( isprint( opt ) )
+        if ( isprint( opt ) ) {
           INTERNAL_ERROR(
             "'%c': unaccounted-for getopt_long() return value\n", opt
           );
+        }
         INTERNAL_ERROR(
           "%d: unaccounted-for getopt_long() return value\n", opt
         );

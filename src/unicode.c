@@ -35,6 +35,7 @@
 #include <assert.h>
 #include <stdbool.h>
 #include <stdlib.h>
+#include <stddef.h>
 
 /// @endcond
 
@@ -43,9 +44,8 @@
  * @{
  */
 
-///////////////////////////////////////////////////////////////////////////////
+////////// extern constants ///////////////////////////////////////////////////
 
-// extern constant definitions
 char8_t const UTF8C_LEN_TABLE[] = {
   /*      0 1 2 3 4 5 6 7 8 9 A B C D E F */
   /* 0 */ 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,

@@ -41,9 +41,9 @@
 #include <stdbool.h>
 #include <stddef.h>                     /* for size_t */
 #include <stdint.h>                     /* for uint64_t */
+#include <stdlib.h>
 #include <stdio.h>                      /* for FILE */
 #include <string.h>                     /* for strerror() */
-#include <sys/types.h>                  /* for off_t */
 #include <sysexits.h>
 
 /// @endcond
@@ -158,7 +158,8 @@
  *
  * @param FN The pointer to the function to call **atexit**(3) with.
  */
-#define ATEXIT(FN)                PERROR_EXIT_IF( atexit( FN ) != 0, EX_OSERR )
+#define ATEXIT(FN) \
+  PERROR_EXIT_IF( atexit( (FN) ) != 0, EX_OSERR )
 
 /**
  * Gets a value where all bits that are less than or equal to the one bit set
@@ -719,7 +720,7 @@
  */
 #define WS_CHARS                  " \f\n\r\t\v"
 
-///////////////////////////////////////////////////////////////////////////////
+////////// extern functions ///////////////////////////////////////////////////
 
 /**
  * Checks whether there is at least one printable ASCII character in \a s.
@@ -730,42 +731,6 @@
  */
 NODISCARD
 bool ascii_any_printable( char const *s, size_t s_len );
-
-/**
- * Checks whether the given character is an ASCII printable character _not_
- * including space.
- *
- * @remarks This function is needed because **setlocale**(3) affects what
- * **isgraph**(3) considers printable.
- *
- * @param c The characther to check.
- * @return Returns `true` only if \a c is an ASCII printable character _not_
- * including space.
- *
- * @sa ascii_is_print()
- */
-NODISCARD
-inline bool ascii_is_graph( char8_t c ) {
-  return c >= '!' && c <= '~';
-}
-
-/**
- * Checks whether the given character is an ASCII printable character including
- * space.
- *
- * @remarks This function is needed because **setlocale**(3) affects what
- * **isprint**(3) considers printable.
- *
- * @param c The characther to check.
- * @return Returns `true` only if \a c is an ASCII printable character
- * including space.
- *
- * @sa ascii_is_graph()
- */
-NODISCARD
-inline bool ascii_is_print( char c ) {
-  return c >= ' ' && c <= '~';
-}
 
 /**
  * Extracts the base portion of a path-name.
@@ -1272,6 +1237,59 @@ inline uint32_t uint32xx_32he( uint32_t n, endian_t endian ) {
 PJL_DISCARD
 char* tolower_s( char *s );
 
+////////// inline functions ///////////////////////////////////////////////////
+
+/**
+ * Checks whether the given character is an ASCII printable character _not_
+ * including space.
+ *
+ * @remarks This function is needed because **setlocale**(3) affects what
+ * **isgraph**(3) considers printable.
+ *
+ * @param c The characther to check.
+ * @return Returns `true` only if \a c is an ASCII printable character _not_
+ * including space.
+ *
+ * @sa ascii_is_print()
+ */
+NODISCARD
+inline bool ascii_is_graph( char8_t c ) {
+  return c >= '!' && c <= '~';
+}
+
+/**
+ * Checks whether the given character is an ASCII printable character including
+ * space.
+ *
+ * @remarks This function is needed because **setlocale**(3) affects what
+ * **isprint**(3) considers printable.
+ *
+ * @param c The characther to check.
+ * @return Returns `true` only if \a c is an ASCII printable character
+ * including space.
+ *
+ * @sa ascii_is_graph()
+ */
+NODISCARD
+inline bool ascii_is_print( char c ) {
+  return c >= ' ' && c <= '~';
+}
+
+/**
+ * Checks whether \a s is null, an empty string, or consists only of
+ * whitespace.
+ *
+ * @param s The null-terminated string to check.
+ * @return If \a s is either null or the empty string, returns NULL; otherwise
+ * returns a pointer to the first non-whitespace character in \a s.
+ *
+ * @sa empty_if_null()
+ * @sa str_is_empty()
+ */
+NODISCARD
+inline char const* null_if_empty( char const *s ) {
+  return s != NULL && *SKIP_WS( s ) == '\0' ? NULL : s;
+}
 ///////////////////////////////////////////////////////////////////////////////
 
 /** @} */

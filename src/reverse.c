@@ -35,11 +35,13 @@
 // standard
 #include <assert.h>
 #include <ctype.h>
+#include <errno.h>
 #include <inttypes.h>                   /* for SCNu64 */
+#include <stdbool.h>
 #include <stddef.h>                     /* fir size_t */
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>                     /* for exit() */
-#include <string.h>                     /* for str...() */
 #include <sysexits.h>
 
 #ifdef FWRITE
@@ -81,6 +83,8 @@
     "%s:%zu:%zu: error: " FORMAT, fin_path, (LINE), (COL), __VA_ARGS__  \
   )
 
+////////// enums //////////////////////////////////////////////////////////////
+
 /**
  * The kinds of rows in an **ad** dump file.
  */
@@ -89,6 +93,9 @@ enum row_kind {
   ROW_ELIDED,                           ///< Elided row.
   ROW_IGNORE                            ///< Row to ignore.
 };
+
+////////// typedefs ///////////////////////////////////////////////////////////
+
 typedef enum row_kind row_kind_t;
 
 ////////// inline functions ///////////////////////////////////////////////////

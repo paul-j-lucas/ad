@@ -33,20 +33,19 @@
 /// @cond DOXYGEN_IGNORE
 
 // standard
-#include <stdlib.h>                     /* for atexit() */
-#include <sys/types.h>                  /* for off_t */
+#include <stdio.h>                      /* for off_t */
 
 /// @endcond
 
-///////////////////////////////////////////////////////////////////////////////
+////////// extern functions ///////////////////////////////////////////////////
 
-// extern function declarations
 void dump_file( void );
 void dump_file_c( void );
 void dump_file_format( char const* );
 void reverse_dump_file( void );
 
-// extern variable definitions
+////////// extern variables ///////////////////////////////////////////////////
+
 off_t       fin_offset;
 char const *fin_path = "-";
 char const *prog_name;
@@ -74,7 +73,7 @@ static void ad_cleanup( void ) {
  */
 int main( int argc, char const *argv[const] ) {
   prog_name = base_name( argv[0] );
-  ATEXIT( ad_cleanup );
+  ATEXIT( &ad_cleanup );
   options_init( argc, argv );
   colors_init();
 

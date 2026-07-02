@@ -25,22 +25,25 @@
 
 // local
 #include "pjl_config.h"                 /* must go first */
+#include "util.h"
 #include "ad.h"
 #include "slist.h"
-#include "util.h"
+#include "unicode.h"
 
 /// @cond DOXYGEN_IGNORE
 
 // standard
 #include <assert.h>
 #include <ctype.h>                      /* for isalnum(), isalpha() */
-#include <fcntl.h>                      /* for open() */
+#include <errno.h>
 #include <stdarg.h>
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdio.h>
 #include <stdlib.h>                     /* for exit(), strtoull(), ... */
 #include <string.h>
 #include <sys/stat.h>                   /* for fstat() */
 #include <sysexits.h>
-#include <unistd.h>                     /* for lseek() */
 
 /// @endcond
 
@@ -49,7 +52,11 @@
  * @{
  */
 
-///////////////////////////////////////////////////////////////////////////////
+////////// typedefs ///////////////////////////////////////////////////////////
+
+typedef struct free_node free_node_t;
+
+////////// structs ////////////////////////////////////////////////////////////
 
 /**
  * A node for a singly linked list of pointers to memory to be freed via
@@ -59,9 +66,8 @@ struct free_node {
   void *ptr;
   struct free_node *next;
 };
-typedef struct free_node free_node_t;
 
-// local variable definitions
+////////// local variables ////////////////////////////////////////////////////
 
 static slist_t free_later_list;         ///< List of stuff to free later.
 
