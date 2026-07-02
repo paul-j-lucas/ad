@@ -795,19 +795,6 @@ NODISCARD
 char* check_strndup( char const *s, size_t n );
 
 /**
- * Checks whether \a s is null: if so, returns the empty string.
- *
- * @param s The pointer to check.
- * @return If \a s is null, returns the empty string; otherwise returns \a s.
- *
- * @sa null_if_empty()
- */
-NODISCARD
-inline char const* empty_if_null( char const *s ) {
-  return s == NULL ? "" : s;
-}
-
-/**
  * Prints an error message to standard error and exits with \a status code.
  *
  * @param status The status code to exit with.
@@ -957,49 +944,6 @@ char* identify( char const *s );
 void int_rearrange_bytes( uint64_t *n, size_t bytes, endian_t endian );
 
 /**
- * Checks whether \a c is an identifier character.
- *
- * @param c The character to check.
- * @return Returns `true` only if \a c is either an alphanumeric or `_`
- * character.
- *
- * @sa is_ident_first()
- */
-NODISCARD
-inline bool is_ident( char c ) {
-  return isalnum( c ) || c == '_';
-}
-
-/**
- * Checks whether \a c is an identifier first character.
- *
- * @param c The character to check.
- * @return Returns `true` only if \a c is either an alphabetic or `_`
- * character.
- *
- * @sa is_ident()
- */
-NODISCARD
-inline bool is_ident_first( char c ) {
-  return isalpha( c ) || c == '_';
-}
-
-/**
- * Checks whether \a s is null, an empty string, or consists only of
- * whitespace.
- *
- * @param s The null-terminated string to check.
- * @return If \a s is either null or the empty string, returns NULL; otherwise
- * returns a pointer to the first non-whitespace character in \a s.
- *
- * @sa empty_if_null()
- */
-NODISCARD
-inline char const* null_if_empty( char const *s ) {
-  return s != NULL && *SKIP_WS( s ) == '\0' ? NULL : s;
-}
-
-/**
  * Parses an identifier.
  *
  * @param s The NULL-terminated string to parse.
@@ -1117,6 +1061,66 @@ NODISCARD
 uint64_t swap_64( uint64_t n );
 
 /**
+ * Converts a string to lower-case in-place.
+ *
+ * @param s The NULL-terminated string to convert.
+ * @return Returns \a s.
+ */
+PJL_DISCARD
+char* tolower_s( char *s );
+
+////////// inline functions ///////////////////////////////////////////////////
+
+/**
+ * Checks whether the given character is an ASCII printable character _not_
+ * including space.
+ *
+ * @remarks This function is needed because **setlocale**(3) affects what
+ * **isgraph**(3) considers printable.
+ *
+ * @param c The characther to check.
+ * @return Returns `true` only if \a c is an ASCII printable character _not_
+ * including space.
+ *
+ * @sa ascii_is_print()
+ */
+NODISCARD
+inline bool ascii_is_graph( char8_t c ) {
+  return c >= '!' && c <= '~';
+}
+
+/**
+ * Checks whether the given character is an ASCII printable character including
+ * space.
+ *
+ * @remarks This function is needed because **setlocale**(3) affects what
+ * **isprint**(3) considers printable.
+ *
+ * @param c The characther to check.
+ * @return Returns `true` only if \a c is an ASCII printable character
+ * including space.
+ *
+ * @sa ascii_is_graph()
+ */
+NODISCARD
+inline bool ascii_is_print( char c ) {
+  return c >= ' ' && c <= '~';
+}
+
+/**
+ * Checks whether \a s is null: if so, returns the empty string.
+ *
+ * @param s The pointer to check.
+ * @return If \a s is null, returns the empty string; otherwise returns \a s.
+ *
+ * @sa null_if_empty()
+ */
+NODISCARD
+inline char const* empty_if_null( char const *s ) {
+  return s == NULL ? "" : s;
+}
+
+/**
  * Checks \a flag: if `false`, sets it to `true`.
  *
  * @param flag A pointer to the Boolean flag to be tested and, if `false`, sets
@@ -1142,6 +1146,50 @@ inline bool true_or_set( bool *flag ) {
 inline void fput_sep( char const *sep, bool *sep_flag, FILE *sout ) {
   if ( true_or_set( sep_flag ) )
     FPUTS( sep, sout );
+}
+
+/**
+ * Checks whether \a c is an identifier character.
+ *
+ * @param c The character to check.
+ * @return Returns `true` only if \a c is either an alphanumeric or `_`
+ * character.
+ *
+ * @sa is_ident_first()
+ */
+NODISCARD
+inline bool is_ident( char c ) {
+  return isalnum( c ) || c == '_';
+}
+
+/**
+ * Checks whether \a c is an identifier first character.
+ *
+ * @param c The character to check.
+ * @return Returns `true` only if \a c is either an alphabetic or `_`
+ * character.
+ *
+ * @sa is_ident()
+ */
+NODISCARD
+inline bool is_ident_first( char c ) {
+  return isalpha( c ) || c == '_';
+}
+
+/**
+ * Checks whether \a s is null, an empty string, or consists only of
+ * whitespace.
+ *
+ * @param s The null-terminated string to check.
+ * @return If \a s is either null or the empty string, returns NULL; otherwise
+ * returns a pointer to the first non-whitespace character in \a s.
+ *
+ * @sa empty_if_null()
+ * @sa str_is_empty()
+ */
+NODISCARD
+inline char const* null_if_empty( char const *s ) {
+  return s != NULL && *SKIP_WS( s ) == '\0' ? NULL : s;
 }
 
 /**
@@ -1228,68 +1276,6 @@ inline uint32_t uint32xx_32he( uint32_t n, endian_t endian ) {
   return endian == ENDIAN_LITTLE ? uint32le_32he( n ) : uint32be_32he( n );
 }
 
-/**
- * Converts a string to lower-case in-place.
- *
- * @param s The NULL-terminated string to convert.
- * @return Returns \a s.
- */
-PJL_DISCARD
-char* tolower_s( char *s );
-
-////////// inline functions ///////////////////////////////////////////////////
-
-/**
- * Checks whether the given character is an ASCII printable character _not_
- * including space.
- *
- * @remarks This function is needed because **setlocale**(3) affects what
- * **isgraph**(3) considers printable.
- *
- * @param c The characther to check.
- * @return Returns `true` only if \a c is an ASCII printable character _not_
- * including space.
- *
- * @sa ascii_is_print()
- */
-NODISCARD
-inline bool ascii_is_graph( char8_t c ) {
-  return c >= '!' && c <= '~';
-}
-
-/**
- * Checks whether the given character is an ASCII printable character including
- * space.
- *
- * @remarks This function is needed because **setlocale**(3) affects what
- * **isprint**(3) considers printable.
- *
- * @param c The characther to check.
- * @return Returns `true` only if \a c is an ASCII printable character
- * including space.
- *
- * @sa ascii_is_graph()
- */
-NODISCARD
-inline bool ascii_is_print( char c ) {
-  return c >= ' ' && c <= '~';
-}
-
-/**
- * Checks whether \a s is null, an empty string, or consists only of
- * whitespace.
- *
- * @param s The null-terminated string to check.
- * @return If \a s is either null or the empty string, returns NULL; otherwise
- * returns a pointer to the first non-whitespace character in \a s.
- *
- * @sa empty_if_null()
- * @sa str_is_empty()
- */
-NODISCARD
-inline char const* null_if_empty( char const *s ) {
-  return s != NULL && *SKIP_WS( s ) == '\0' ? NULL : s;
-}
 ///////////////////////////////////////////////////////////////////////////////
 
 /** @} */
