@@ -70,6 +70,12 @@
 #define COLOR_END_IF(EXPR,COLOR) \
   BLOCK( if ( EXPR ) color_end( stdout, (COLOR) ); )
 
+////////// typedefs ///////////////////////////////////////////////////////////
+
+typedef struct row_buf row_buf_t;
+
+////////// structs ////////////////////////////////////////////////////////////
+
 /**
  * Buffer for row of data.
  */
@@ -78,7 +84,6 @@ struct row_buf {
   size_t        len;                    ///< Length of buffer.
   match_bits_t  match_bits;             ///< Which bytes match, right-to-left.
 };
-typedef struct row_buf row_buf_t;
 
 ////////// inline functions ///////////////////////////////////////////////////
 

@@ -57,7 +57,7 @@
 #define FOREACH_CLI_OPTION(VAR) \
   for ( struct option const *VAR = NULL; (VAR = cli_option_next( VAR )) != NULL; )
 
-///////////////////////////////////////////////////////////////////////////////
+////////// enums //////////////////////////////////////////////////////////////
 
 /**
  * C array dump formats.
@@ -73,7 +73,48 @@ enum ad_c_array {
   C_ARRAY_LEN_SIZE_T    = 1 << 6,       ///< Declare length type as `size_t`.
   C_ARRAY_STATIC        = 1 << 7,       ///< Declare variables as `static`.
 };
+
+/**
+ * Whether to print the total number of matches.
+ */
+enum ad_matches {
+  MATCHES_NO_PRINT,                     ///< Don't print total matches.
+  MATCHES_ALSO_PRINT,                   ///< Also print total matches.
+  MATCHES_ONLY_PRINT                    ///< Only print total matches.
+};
+
+/**
+ * Offset formats.
+ */
+enum ad_offsets {
+  OFFSETS_NONE =  0,                    ///< No offsets.
+  OFFSETS_DEC  = 10,                    ///< Decimal offsets.
+  OFFSETS_HEX  = 16,                    ///< Hexadecimal offsets.
+  OFFSETS_OCT  =  8                     ///< Octal offsets.
+};
+
+/**
+ * Options for **strings**(1)-like searches.
+ */
+enum ad_strings {
+  STRINGS_NONE      = 0,                ///< No options.
+  STRINGS_FORMFEED  = 1 << 0,           ///< Include form-feed characters.
+  STRINGS_LINEFEED  = 1 << 1,           ///< Include line-feed characters.
+  STRINGS_NULL      = 1 << 2,           ///< Must end with null byte.
+  STRINGS_RETURN    = 1 << 3,           ///< Include carriage return characters.
+  STRINGS_SPACE     = 1 << 4,           ///< Include space characters.
+  STRINGS_TAB       = 1 << 5,           ///< Include tab characters.
+  STRINGS_VTAB      = 1 << 6,           ///< Include vertical tab characters.
+};
+
+////////// typedefs ///////////////////////////////////////////////////////////
+
 typedef enum ad_c_array ad_c_array_t;
+typedef enum ad_matches ad_matches_t;
+typedef enum ad_offsets ad_offsets_t;
+typedef enum ad_strings ad_strings_t;
+
+///////////////////////////////////////////////////////////////////////////////
 
 /**
  * Shorthand for any C dump format length: #C_ARRAY_LEN_INT, #C_ARRAY_LEN_LONG,
@@ -91,43 +132,6 @@ typedef enum ad_c_array ad_c_array_t;
  */
 #define C_ARRAY_LEN_ANY_INT       ( C_ARRAY_LEN_INT | C_ARRAY_LEN_LONG \
                                   | C_ARRAY_LEN_UNSIGNED )
-
-/**
- * Whether to print the total number of matches.
- */
-enum ad_matches {
-  MATCHES_NO_PRINT,                     ///< Don't print total matches.
-  MATCHES_ALSO_PRINT,                   ///< Also print total matches.
-  MATCHES_ONLY_PRINT                    ///< Only print total matches.
-};
-typedef enum ad_matches ad_matches_t;
-
-/**
- * Offset formats.
- */
-enum ad_offsets {
-  OFFSETS_NONE =  0,                    ///< No offsets.
-  OFFSETS_DEC  = 10,                    ///< Decimal offsets.
-  OFFSETS_HEX  = 16,                    ///< Hexadecimal offsets.
-  OFFSETS_OCT  =  8                     ///< Octal offsets.
-};
-typedef enum ad_offsets ad_offsets_t;
-
-/**
- * Options for **strings**(1)-like searches.
- */
-enum ad_strings {
-  STRINGS_NONE      = 0,                ///< No options.
-  STRINGS_FORMFEED  = 1 << 0,           ///< Include form-feed characters.
-  STRINGS_LINEFEED  = 1 << 1,           ///< Include line-feed characters.
-  STRINGS_NULL      = 1 << 2,           ///< Must end with null byte.
-  STRINGS_RETURN    = 1 << 3,           ///< Include carriage return characters.
-  STRINGS_SPACE     = 1 << 4,           ///< Include space characters.
-  STRINGS_TAB       = 1 << 5,           ///< Include tab characters.
-  STRINGS_VTAB      = 1 << 6,           ///< Include vertical tab characters.
-};
-typedef enum ad_strings ad_strings_t;
-
 ////////// extern variables ///////////////////////////////////////////////////
 
 extern ad_c_array_t   opt_c_array;      ///< Dump as C array in this format.

@@ -53,16 +53,19 @@
 /// @cond DOXYGEN_IGNORE
 /// Otherwise Doxygen generates two entries.
 
-// extern variable definitions
-unsigned long       total_matches;
+////////// extern variables ///////////////////////////////////////////////////
+
+unsigned long total_matches;
 
 /// @endcond
 
-// local variable definitions
-static size_t       total_bytes_read;   ///< Total bytes read.
+////////// local variables ////////////////////////////////////////////////////
 
-// local functions
-static void         unget_byte( char8_t );
+static size_t total_bytes_read;         ///< Total bytes read.
+
+////////// local functions ////////////////////////////////////////////////////
+
+static void   unget_byte( char8_t );
 
 ////////// local functions ////////////////////////////////////////////////////
 

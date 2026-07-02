@@ -37,14 +37,14 @@
 
 /// @endcond
 
-///////////////////////////////////////////////////////////////////////////////
+////////// extern functions ///////////////////////////////////////////////////
 
-// extern function declarations
 void dump_file( void );
 void dump_file_c( void );
 void reverse_dump_file( void );
 
-// extern variable definitions
+////////// extern variables ///////////////////////////////////////////////////
+
 off_t       fin_offset;
 char const *fin_path = "-";
 char const *prog_name;

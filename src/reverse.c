@@ -83,6 +83,8 @@
     "%s:%zu:%zu: error: " FORMAT, fin_path, (LINE), (COL), __VA_ARGS__  \
   )
 
+////////// enums //////////////////////////////////////////////////////////////
+
 /**
  * The kinds of rows in an **ad** dump file.
  */
@@ -91,6 +93,9 @@ enum row_kind {
   ROW_ELIDED,                           ///< Elided row.
   ROW_IGNORE                            ///< Row to ignore.
 };
+
+////////// typedefs ///////////////////////////////////////////////////////////
+
 typedef enum row_kind row_kind_t;
 
 ////////// inline functions ///////////////////////////////////////////////////

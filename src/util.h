@@ -598,7 +598,7 @@
  */
 #define WS_CHARS                  " \f\n\r\t\v"
 
-///////////////////////////////////////////////////////////////////////////////
+////////// extern functions ///////////////////////////////////////////////////
 
 /**
  * Checks whether there is at least one printable ASCII character in \a s.
@@ -609,42 +609,6 @@
  */
 NODISCARD
 bool ascii_any_printable( char const *s, size_t s_len );
-
-/**
- * Checks whether the given character is an ASCII printable character _not_
- * including space.
- *
- * @remarks This function is needed because **setlocale**(3) affects what
- * **isgraph**(3) considers printable.
- *
- * @param c The characther to check.
- * @return Returns `true` only if \a c is an ASCII printable character _not_
- * including space.
- *
- * @sa ascii_is_print()
- */
-NODISCARD
-inline bool ascii_is_graph( char8_t c ) {
-  return c >= '!' && c <= '~';
-}
-
-/**
- * Checks whether the given character is an ASCII printable character including
- * space.
- *
- * @remarks This function is needed because **setlocale**(3) affects what
- * **isprint**(3) considers printable.
- *
- * @param c The characther to check.
- * @return Returns `true` only if \a c is an ASCII printable character
- * including space.
- *
- * @sa ascii_is_graph()
- */
-NODISCARD
-inline bool ascii_is_print( char c ) {
-  return c >= ' ' && c <= '~';
-}
 
 /**
  * Extracts the base portion of a path-name.
@@ -788,22 +752,6 @@ char* identify( char const *s );
 void int_rearrange_bytes( uint64_t *n, size_t bytes, endian_t endian );
 
 /**
- * Checks whether \a s is null, an empty string, or consists only of
- * whitespace.
- *
- * @param s The null-terminated string to check.
- * @return If \a s is either null or the empty string, returns NULL; otherwise
- * returns a pointer to the first non-whitespace character in \a s.
- *
- * @sa empty_if_null()
- * @sa str_is_empty()
- */
-NODISCARD
-inline char const* null_if_empty( char const *s ) {
-  return s != NULL && *SKIP_WS( s ) == '\0' ? NULL : s;
-}
-
-/**
  * Parses a string into an <code>unsigned long long</code>.
  *
  * @remarks Unlike **strtoull(3)**, insists that \a s is entirely a non-
@@ -856,6 +804,59 @@ char const* printable_char( char c );
 PJL_DISCARD
 char* tolower_s( char *s );
 
+////////// inline functions ///////////////////////////////////////////////////
+
+/**
+ * Checks whether the given character is an ASCII printable character _not_
+ * including space.
+ *
+ * @remarks This function is needed because **setlocale**(3) affects what
+ * **isgraph**(3) considers printable.
+ *
+ * @param c The characther to check.
+ * @return Returns `true` only if \a c is an ASCII printable character _not_
+ * including space.
+ *
+ * @sa ascii_is_print()
+ */
+NODISCARD
+inline bool ascii_is_graph( char8_t c ) {
+  return c >= '!' && c <= '~';
+}
+
+/**
+ * Checks whether the given character is an ASCII printable character including
+ * space.
+ *
+ * @remarks This function is needed because **setlocale**(3) affects what
+ * **isprint**(3) considers printable.
+ *
+ * @param c The characther to check.
+ * @return Returns `true` only if \a c is an ASCII printable character
+ * including space.
+ *
+ * @sa ascii_is_graph()
+ */
+NODISCARD
+inline bool ascii_is_print( char c ) {
+  return c >= ' ' && c <= '~';
+}
+
+/**
+ * Checks whether \a s is null, an empty string, or consists only of
+ * whitespace.
+ *
+ * @param s The null-terminated string to check.
+ * @return If \a s is either null or the empty string, returns NULL; otherwise
+ * returns a pointer to the first non-whitespace character in \a s.
+ *
+ * @sa empty_if_null()
+ * @sa str_is_empty()
+ */
+NODISCARD
+inline char const* null_if_empty( char const *s ) {
+  return s != NULL && *SKIP_WS( s ) == '\0' ? NULL : s;
+}
 ///////////////////////////////////////////////////////////////////////////////
 
 /** @} */

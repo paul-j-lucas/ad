@@ -68,6 +68,8 @@
 #define ROW_BYTES_MAX             32    /**< Maximum bytes dumped on a row. */
 #define STRINGS_LEN_DEFAULT       4     /**< Default **strings**(1) length. */
 
+////////// enums //////////////////////////////////////////////////////////////
+
 /**
  * Byte endian order.
  */
@@ -77,7 +79,12 @@ enum endian {
   ENDIAN_BIG,                           ///< Big-endian order.
   ENDIAN_HOST                           ///< Host-endian order.
 };
+
+////////// typedefs ///////////////////////////////////////////////////////////
+
 typedef enum endian endian_t;
+
+////////// extern variables ///////////////////////////////////////////////////
 
 extern off_t        fin_offset;         ///< Current input file offset.
 extern char const  *fin_path;           ///< Input file path name.

@@ -60,7 +60,11 @@
 #define COLOR_CAP_MATCHED_BOTH    "MB"
 #define COLOR_CAP_SEPARATOR       "se"
 
-///////////////////////////////////////////////////////////////////////////////
+////////// typedefs ///////////////////////////////////////////////////////////
+
+typedef struct color_cap color_cap_t;
+
+////////// structs ////////////////////////////////////////////////////////////
 
 /**
  * Color capability used to map an AD_COLORS/GREP_COLORS "capability" either to
@@ -71,21 +75,21 @@ struct color_cap {
   char const  **cap_var_to_set;         ///< Pointer to variable to set.
   void        (*cap_func)(char const*); ///< Pointer to function to call.
 };
-typedef struct color_cap color_cap_t;
 
-///////////////////////////////////////////////////////////////////////////////
+////////// extern variables ///////////////////////////////////////////////////
 
-// extern variable definitions
 char const *sgr_ascii_match;
 char const *sgr_elided;
 char const *sgr_hex_match;
 char const *sgr_offset;
 char const *sgr_sep;
 
-// local variables
+////////// local variables ////////////////////////////////////////////////////
+
 static char const *color_capabilities;  ///< Parsed color capabilities.
 
-// local functions
+////////// local functions ////////////////////////////////////////////////////
+
 NODISCARD
 static bool sgr_is_valid( char const* );
 

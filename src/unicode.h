@@ -46,13 +46,6 @@
  * @{
  */
 
-#if !HAVE_CHAR8_T
-typedef uint8_t char8_t;                /**< Borrowed from C++20. */
-#endif /* !HAVE_CHAR8_T */
-#if !HAVE_CHAR32_T
-typedef uint32_t char32_t;              /**< C11's `char32_t` */
-#endif /* !HAVE_CHAR32_T */
-
 ///////////////////////////////////////////////////////////////////////////////
 
 #define CP_INVALID                0x01FFFFu /**< Invalid Unicode code-point. */
@@ -69,7 +62,29 @@ typedef uint32_t char32_t;              /**< C11's `char32_t` */
  */
 #define UTF8_STR(S)               ((char8_t const*)(S))
 
-///////////////////////////////////////////////////////////////////////////////
+////////// typedefs ///////////////////////////////////////////////////////////
+
+#if !HAVE_CHAR8_T
+typedef uint8_t char8_t;                /**< Borrowed from C++20. */
+#endif /* !HAVE_CHAR8_T */
+#if !HAVE_CHAR32_T
+typedef uint32_t char32_t;              /**< C11's `char32_t` */
+#endif /* !HAVE_CHAR32_T */
+
+////////// extern functions ///////////////////////////////////////////////////
+
+/**
+ * Encodes a Unicode code-point into UTF-8.
+ *
+ * @param cp The Unicode code-point to encode.
+ * @param u8c A pointer to the start of a buffer to receive the UTF-8 bytes;
+ * must be at least #UTF8_CHAR_SIZE_MAX long.  No NULL byte is appended.
+ * @return Returns `true` only if \a cp is valid.
+ */
+PJL_DISCARD
+bool utf32c_8c( char32_t cp, char8_t u8c[static UTF8_CHAR_SIZE_MAX] );
+
+////////// inline functions ///////////////////////////////////////////////////
 
 /**
  * Checks whether the given Unicode code-point is valid.
@@ -82,17 +97,6 @@ inline bool cp_is_valid( unsigned long long cp_candidate ) {
   return  cp_candidate < CP_SURROGATE_HIGH_START
       || (cp_candidate > CP_SURROGATE_LOW_END && cp_candidate <= CP_VALID_MAX);
 }
-
-/**
- * Encodes a Unicode code-point into UTF-8.
- *
- * @param cp The Unicode code-point to encode.
- * @param u8c A pointer to the start of a buffer to receive the UTF-8 bytes;
- * must be at least #UTF8_CHAR_SIZE_MAX long.  No NULL byte is appended.
- * @return Returns `true` only if \a cp is valid.
- */
-PJL_DISCARD
-bool utf32c_8c( char32_t cp, char8_t u8c[static UTF8_CHAR_SIZE_MAX] );
 
 /**
  * Gets the number of bytes comprising a UTF-8 character.

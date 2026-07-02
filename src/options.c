@@ -138,7 +138,7 @@
 #define RSRC_FORK_PATH_SUFFIX     "/..namedfork/rsrc"
 #endif /* HAVE_RSRC_FORK */
 
-///////////////////////////////////////////////////////////////////////////////
+////////// enums //////////////////////////////////////////////////////////////
 
 /**
  * When to dump in UTF-8.
@@ -148,12 +148,16 @@ enum utf8_when {
   UTF8_ENCODING,                        ///< Dump in UTF-8 only if encoding is.
   UTF8_ALWAYS                           ///< Always dump in UTF-8.
 };
+
+////////// typedefs ///////////////////////////////////////////////////////////
+
 typedef enum utf8_when utf8_when_t;
+
+////////// extern variables ///////////////////////////////////////////////////
 
 /// @cond DOXYGEN_IGNORE
 /// Otherwise Doxygen generates two entries.
 
-// option extern variable definitions
 ad_c_array_t    opt_c_array;
 color_when_t    opt_color_when = COLOR_NOT_FILE;
 bool            opt_dump_ascii = true;
@@ -181,6 +185,8 @@ char8_t const  *opt_utf8_pad = UTF8_STR( "\xE2\x96\xA1" ); // 25A1 white square
 bool            opt_verbose;
 
 /// @endcond
+
+////////// local constants ////////////////////////////////////////////////////
 
 /**
  * Command-line options.
@@ -271,7 +277,8 @@ static char const *const OPTIONS_HELP[] = {
   [ COPT(VERSION) ] = "Print version and exit",
 };
 
-// local variable definitions
+////////// local variables ////////////////////////////////////////////////////
+
 static bool         opts_given[ 128 ];  ///< Table of options that were given.
 
 /**
@@ -282,7 +289,8 @@ static bool         opts_given[ 128 ];  ///< Table of options that were given.
  */
 static uint64_t     search_number;
 
-// local functions
+/////////// local functions ///////////////////////////////////////////////////
+
 static void         set_all_or_none( char const**, char const* );
 NODISCARD
 static char const*  opt_format( char, char[const], size_t ),

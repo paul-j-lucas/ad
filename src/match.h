@@ -44,12 +44,15 @@
  * @{
  */
 
-///////////////////////////////////////////////////////////////////////////////
+////////// typedefs ///////////////////////////////////////////////////////////
 
-typedef uint32_t  match_bits_t;         ///< Bit _i_ means byte _i_ matches.
+typedef uint32_t match_bits_t;          ///< Bit _i_ means byte _i_ matches.
 
-// extern variables
+////////// extern variables ///////////////////////////////////////////////////
+
 extern unsigned long total_matches;     ///< Total number of matches.
+
+////////// extern functions ///////////////////////////////////////////////////
 
 /**
  * Gets a row of bytes and whether each byte matches bytes in the search

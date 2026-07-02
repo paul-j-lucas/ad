@@ -90,6 +90,8 @@
  * @{
  */
 
+////////// enums //////////////////////////////////////////////////////////////
+
 /**
  * When to colorize output.
  */
@@ -99,9 +101,13 @@ enum color_when {
   COLOR_NOT_FILE,                       ///< Colorize only if `!ISREG` stdout.
   COLOR_ALWAYS                          ///< Always colorize.
 };
+
+////////// typedefs ///////////////////////////////////////////////////////////
+
 typedef enum color_when color_when_t;
 
-// extern variables
+////////// extern variables ///////////////////////////////////////////////////
+
 extern char const  *sgr_ascii_match;    ///< ASCII match color.
 extern char const  *sgr_elided;         ///< Elided byte count color.
 extern char const  *sgr_hex_match;      ///< Hex match color.
@@ -109,6 +115,15 @@ extern char const  *sgr_offset;         ///< Offset color.
 extern char const  *sgr_sep;            ///< Separator color.
 
 ////////// extern functions ///////////////////////////////////////////////////
+
+/**
+ * Initializes when to print in color and the colors.
+ *
+ * @note This function must be called exactly once.
+ */
+void colors_init( void );
+
+////////// inline functions ///////////////////////////////////////////////////
 
 /**
  * Ends printing in \a sgr_color.
@@ -136,13 +151,6 @@ inline void color_start( FILE *file, char const *sgr_color ) {
   if ( sgr_color != NULL )
     FPRINTF( file, SGR_START SGR_EL, sgr_color );
 }
-
-/**
- * Initializes when to print in color and the colors.
- *
- * @note This function must be called exactly once.
- */
-void colors_init( void );
 
 ///////////////////////////////////////////////////////////////////////////////
 
