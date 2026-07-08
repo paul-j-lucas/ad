@@ -1,3 +1,22 @@
+2026-07-08  Paul J. Lucas <paul@lucasmail.org>
+
+   * configure.ac: Don't need PJL_COMPILE.
+   * pjl_compile.m4: Updated.
+
+2026-06-23  Paul J. Lucas <paul@lucasmail.org>
+
+   * util.h: Put () around FN.
+   * ad.c: Added '&'.
+
+2026-06-22  Paul J. Lucas <paul@lucasmail.org>
+
+   * util.h: Added #include <stdlib.h>.
+   * util.h: Removed #include <sys/types.h>
+
+2026-05-26  Paul J. Lucas <paul@lucasmail.org>
+
+   * src/Makefile.am: Better way to invoke include-tidy from a Makefile.
+
 2026-05-18  Paul J. Lucas <paul@lucasmail.org>
 
    * include-tidy.toml: Added ignore-symbols = "FWRITE".
