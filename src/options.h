@@ -132,6 +132,7 @@ typedef enum ad_strings ad_strings_t;
  */
 #define C_ARRAY_LEN_ANY_INT       ( C_ARRAY_LEN_INT | C_ARRAY_LEN_LONG \
                                   | C_ARRAY_LEN_UNSIGNED )
+
 ////////// extern variables ///////////////////////////////////////////////////
 
 extern ad_c_array_t   opt_c_array;      ///< Dump as C array in this format.
