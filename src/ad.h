@@ -30,7 +30,7 @@
 #include "pjl_config.h"                 /* must go first */
 
 // standard
-#include <stdio.h>
+#include <sys/types.h>                  /* for off_t */
 
 ///////////////////////////////////////////////////////////////////////////////
 

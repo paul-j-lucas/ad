@@ -40,9 +40,10 @@
 #include <stdbool.h>
 #include <stddef.h>                     /* for size_t */
 #include <stdint.h>                     /* for uint64_t */
-#include <stdlib.h>
 #include <stdio.h>                      /* for FILE */
+#include <stdlib.h>
 #include <string.h>                     /* for strerror() */
+#include <sys/types.h>                  /* for off_t */
 #include <sysexits.h>
 
 /// @endcond

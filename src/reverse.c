@@ -42,6 +42,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>                     /* for exit() */
+#include <sys/types.h>                  /* for off_t */
 #include <sysexits.h>
 
 #ifdef FWRITE

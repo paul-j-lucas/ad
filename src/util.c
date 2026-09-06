@@ -42,6 +42,7 @@
 #include <stdlib.h>                     /* for exit(), strtoull(), ... */
 #include <string.h>
 #include <sys/stat.h>                   /* for fstat() */
+#include <sys/types.h>                  /* for off_t */
 #include <sysexits.h>
 
 /// @endcond

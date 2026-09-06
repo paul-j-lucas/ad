@@ -33,7 +33,7 @@
 /// @cond DOXYGEN_IGNORE
 
 // standard
-#include <stdio.h>                      /* for off_t */
+#include <sys/types.h>                  /* for off_t */
 
 /// @endcond
 

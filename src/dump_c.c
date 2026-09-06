@@ -36,8 +36,8 @@
 // standard
 #include <assert.h>
 #include <stddef.h>                     /* for size_t */
-#include <stdio.h>
 #include <string.h>                     /* for str...() */
+#include <sys/types.h>                  /* for off_t */
 
 /// @endcond
 
