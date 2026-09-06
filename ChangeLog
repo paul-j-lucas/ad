@@ -1,3 +1,11 @@
+2026-09-06  Paul J. Lucas <paul@lucasmail.org>
+
+   * ad.c, ad.h, dump.c, dump_c.c, reverse.c, util.c, util.h: #include fixes.
+
+2026-08-22  Paul J. Lucas <paul@lucasmail.org>
+
+   * SECURITY.md: Create SECURITY.md
+
 2026-07-08  Paul J. Lucas <paul@lucasmail.org>
 
    * configure.ac: Don't need PJL_COMPILE.
