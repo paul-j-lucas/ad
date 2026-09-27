@@ -38,7 +38,7 @@
 /// @endcond
 
 /**
- * @addtogroup matching-group
+ * @addtogroup unicode-group
  * @{
  */
 
