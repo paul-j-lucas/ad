@@ -25,8 +25,8 @@ ignore-as-argument = true
 first = true
 keep = true
 proxy = [
-    "attribute.h",
-    "config.h",
+  "attribute.h",
+  "config.h",
 ]
 
 [reverse.c]
@@ -34,4 +34,4 @@ proxy = [
 # sys/fcntl.h via unistd.h, so we don't care about FWRITE.
 ignore-symbols = "FWRITE"
 
-# vim:se et sw=4 ts=4:
+# vim:se et sw=2 ts=2:
