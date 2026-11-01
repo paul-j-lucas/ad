@@ -136,13 +136,6 @@ char const* base_name( char const *path_name ) {
   return path_name;
 }
 
-void* check_realloc( void *p, size_t size ) {
-  assert( size > 0 );
-  p = p != NULL ? realloc( p, size ) : malloc( size );
-  PERROR_EXIT_IF( p == NULL, EX_OSERR );
-  return p;
-}
-
 char* check_strdup( char const *s ) {
   assert( s != NULL );
   char *const dup = strdup( s );
@@ -340,6 +333,13 @@ char const* printable_char( char c ) {
     snprintf( buf, sizeof buf, "\\x%02X", STATIC_CAST( unsigned char, c ) );
   }
   return buf;
+}
+
+void* realloc_or_exit( void *p, size_t size ) {
+  assert( size > 0 );
+  p = p != NULL ? realloc( p, size ) : malloc( size );
+  PERROR_EXIT_IF( p == NULL, EX_OSERR );
+  return p;
 }
 
 char* tolower_s( char *s ) {

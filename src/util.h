@@ -395,11 +395,11 @@
  * @param N The number of objects of \a TYPE to allocate.
  * @return Returns a pointer to \a N uninitialized objects of \a TYPE.
  *
- * @sa check_realloc()
  * @sa #REALLOC()
+ * @sa realloc_or_exit()
  */
 #define MALLOC(TYPE,N) \
-  check_realloc( NULL, sizeof(TYPE) * STATIC_CAST( size_t, (N) ) )
+  realloc_or_exit( NULL, sizeof(TYPE) * STATIC_CAST( size_t, (N) ) )
 
 /**
  * Concatenate \a A and \a B together to form a single token.
@@ -488,17 +488,18 @@
 #define PUTS(S)                   FPUTS( (S), stdout )
 
 /**
- * Convenience macro for calling check_realloc().
+ * Convenience macro for calling realloc_or_exit().
  *
  * @param PTR The pointer to memory to reallocate.  It is set to the newly
  * reallocated memory.
  * @param N The number of objects to reallocate.
  *
- * @sa check_realloc()
  * @sa #MALLOC()
+ * @sa realloc_or_exit()
  */
-#define REALLOC(PTR,N) \
-  ((PTR) = check_realloc( (PTR), sizeof(*(PTR)) * (N) ))
+#define REALLOC(PTR,N) ((PTR) = realloc_or_exit(                      \
+    (PTR), sizeof *VOID_TO_CHAR_PTR(PTR) * STATIC_CAST( size_t, (N) ) \
+  ))
 
 /**
  * Advances \a S over all \a CHARS.
@@ -595,6 +596,20 @@
 #define UNIQUE_NAME(PREFIX)       NAME2(NAME2(PREFIX,_),__LINE__)
 
 /**
+ * Casts a `void` pointer to a `char` pointer.
+ *
+ * @param PTR The pointer.
+ * @return If \a PTR is a `void*` or `void const*`, returns it cast to either
+ * `char*` or `char const*`, respectively; otherwise returns \a PTR as-is.
+ */
+#define VOID_TO_CHAR_PTR(PTR)         \
+  _Generic( (PTR),                    \
+    void*       : (char      *)(PTR), \
+    void const* : (char const*)(PTR), \
+    default     :              (PTR)  \
+  )
+
+/**
  * Whitespace characters.
  */
 #define WS_CHARS                  " \f\n\r\t\v"
@@ -633,20 +648,6 @@ char const* base_name( char const *path_name );
  * @param new_fd The new file descriptor to duplicate to.
  */
 void check_dup2( int old_fd, int new_fd );
-
-/**
- * Calls **realloc(3)** and checks for failure.
- * If reallocation fails, prints an error message and exits.
- *
- * @param p The pointer to reallocate.  If NULL, new memory is allocated.
- * @param size The number of bytes to allocate.
- * @return Returns a pointer to the allocated memory.
- *
- * @sa #MALLOC()
- * @sa #REALLOC()
- */
-NODISCARD
-void* check_realloc( void *p, size_t size );
 
 /**
  * Calls **strdup(3)** and checks for failure.
@@ -795,6 +796,20 @@ void perror_exit( int status );
  */
 NODISCARD
 char const* printable_char( char c );
+
+/**
+ * Calls **realloc(3)** and checks for failure.
+ * If reallocation fails, prints an error message and exits.
+ *
+ * @param p The pointer to reallocate.  If NULL, new memory is allocated.
+ * @param size The number of bytes to allocate.
+ * @return Returns a pointer to the allocated memory.
+ *
+ * @sa #MALLOC()
+ * @sa #REALLOC()
+ */
+NODISCARD
+void* realloc_or_exit( void *p, size_t size );
 
 /**
  * Converts a string to lower-case in-place.
