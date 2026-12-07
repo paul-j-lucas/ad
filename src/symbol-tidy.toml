@@ -23,10 +23,8 @@
 # See <https://github.com/paul-j-lucas/symbol-tidy>
 ##
 
-[symbol-tidy]
-ignore-paths = [
-  "config.h"
-]
+[config.h]
+ignore-path = true
 
 [color.h]
 ignore-symbols = [
