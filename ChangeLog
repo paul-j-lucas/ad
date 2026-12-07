@@ -1,3 +1,10 @@
+2026-12-06  Paul J. Lucas <7366785+paul-j-lucas@users.noreply.github.com>
+
+   * options.c, symbol-tidy.toml, unicode.h, util.h: Added symbol-tidy.
+   * options.c: #incldue fix.
+   * src/Makefile.am, include-tidy.toml: Updated for include-tidy 4.0.
+   * configure.ac: Suppress C23.
+
 2026-11-01  Paul J. Lucas <7366785+paul-j-lucas@users.noreply.github.com>
 
    * configure.ac, util.c, util.h: Added -Werror=pointer-arith,
