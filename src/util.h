@@ -379,16 +379,6 @@
 #endif /* __GNUC__ */
 
 /**
- * Calls **lseek**(3), checks for an error, and exits if there was one.
- *
- * @param FD The file descriptor to seek.
- * @param OFFSET The file offset to seek to.
- * @param WHENCE Where \a OFFSET is relative to.
- */
-#define LSEEK(FD,OFFSET,WHENCE) \
-  PERROR_EXIT_IF( lseek( (FD), (OFFSET), (WHENCE) ) == -1, EX_IOERR )
-
-/**
  * Calls **malloc**(3) and casts the result to \a TYPE.
  *
  * @param TYPE The type to allocate.

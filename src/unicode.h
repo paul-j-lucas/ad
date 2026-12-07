@@ -48,7 +48,6 @@
 
 ///////////////////////////////////////////////////////////////////////////////
 
-#define CP_INVALID                0x01FFFFu /**< Invalid Unicode code-point. */
 #define CP_SURROGATE_HIGH_START   0x00D800u /**< Unicode surrogate high. */
 #define CP_SURROGATE_LOW_END      0x00DFFFu /**< Unicode surrogate low. */
 #define CP_VALID_MAX              0x10FFFFu /**< Maximum valid code-point. */
