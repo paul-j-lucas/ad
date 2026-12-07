@@ -19,7 +19,7 @@
 ##
 
 [config.h]
-ignore-as-argument = true
+ignore-path = true
 
 [pjl_config.h]
 first = true
