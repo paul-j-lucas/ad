@@ -211,6 +211,7 @@ AC_DEFUN([gl_INIT],
   case "$host_os" in
     mingw* | windows*)
       AC_EGREP_CPP([Special], [
+  #include <stdio.h>
   #ifndef _UCRT
    Special
   #endif
