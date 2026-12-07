@@ -35,11 +35,11 @@
 
 // standard
 #include <assert.h>
-#include <ctype.h>                      /* for isprint() */
+#include <ctype.h>                      /* isprint() */
 #include <errno.h>
-#include <fcntl.h>                      /* for O_CREAT, O_RDONLY, O_WRONLY */
+#include <fcntl.h>                      /* O_CREAT, O_RDONLY, O_WRONLY */
 #include <getopt.h>
-#include <inttypes.h>                   /* for PRIu64, etc. */
+#include <inttypes.h>                   /* PRIu64, etc. */
 #ifdef HAVE_LANGINFO_H
 #include <langinfo.h>
 #endif /* HAVE_LANGINFO_H */
@@ -47,15 +47,16 @@
 #include <locale.h>
 #endif /* HAVE_LOCALE_H */
 #include <stdbool.h>
-#include <stddef.h>                     /* for size_t */
+#include <stddef.h>                     /* size_t */
 #include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>                     /* for exit() */
-#include <string.h>                     /* for str...() */
-#include <sys/stat.h>                   /* for fstat() */
+#include <stdlib.h>                     /* exit() */
+#include <string.h>                     /* str...() */
+#include <strings.h>                    /* strcasecmp() */
+#include <sys/stat.h>                   /* fstat() */
 #include <sys/types.h>
 #include <sysexits.h>
-#include <unistd.h>                     /* for close(2), STDOUT_FILENO */
+#include <unistd.h>                     /* close(2), STDOUT_FILENO */
 
 // Undefine these since they clash with our command-line options.
 #ifdef BIG_ENDIAN
