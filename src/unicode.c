@@ -66,8 +66,8 @@ char8_t const UTF8C_LEN_TABLE[] = {
 
 ////////// extern functions ///////////////////////////////////////////////////
 
-bool utf32c_8c( char32_t cp, char8_t u8c[static UTF8_CHAR_SIZE_MAX] ) {
-  assert( u8c != NULL );
+bool utf32c_8c( char32_t cp, char8_t rv_u8c[static UTF8_CHAR_SIZE_MAX] ) {
+  assert( rv_u8c != NULL );
 
   static unsigned const Mask1 = 0x80;
   static unsigned const Mask2 = 0xC0;
@@ -76,25 +76,25 @@ bool utf32c_8c( char32_t cp, char8_t u8c[static UTF8_CHAR_SIZE_MAX] ) {
 
   if ( cp < 0x80 ) {
     // 0xxxxxxx
-    u8c[0] = STATIC_CAST( char8_t, cp );
+    rv_u8c[0] = STATIC_CAST( char8_t, cp );
   }
   else if ( cp < 0x800 ) {
     // 110xxxxx 10xxxxxx
-    u8c[0] = STATIC_CAST( char8_t, Mask2 |  (cp >>  6)         );
-    u8c[1] = STATIC_CAST( char8_t, Mask1 | ( cp        & 0x3F) );
+    rv_u8c[0] = STATIC_CAST( char8_t, Mask2 |  (cp >>  6)         );
+    rv_u8c[1] = STATIC_CAST( char8_t, Mask1 | ( cp        & 0x3F) );
   }
   else if ( cp < 0x10000 ) {
     // 1110xxxx 10xxxxxx 10xxxxxx
-    u8c[0] = STATIC_CAST( char8_t, Mask3 |  (cp >> 12)         );
-    u8c[1] = STATIC_CAST( char8_t, Mask1 | ((cp >>  6) & 0x3F) );
-    u8c[2] = STATIC_CAST( char8_t, Mask1 | ( cp        & 0x3F) );
+    rv_u8c[0] = STATIC_CAST( char8_t, Mask3 |  (cp >> 12)         );
+    rv_u8c[1] = STATIC_CAST( char8_t, Mask1 | ((cp >>  6) & 0x3F) );
+    rv_u8c[2] = STATIC_CAST( char8_t, Mask1 | ( cp        & 0x3F) );
   }
   else if ( cp <= CP_VALID_MAX ) {
     // 11110xxx 10xxxxxx 10xxxxxx 10xxxxxx
-    u8c[0] = STATIC_CAST( char8_t, Mask4 |  (cp >> 18)         );
-    u8c[1] = STATIC_CAST( char8_t, Mask1 | ((cp >> 12) & 0x3F) );
-    u8c[2] = STATIC_CAST( char8_t, Mask1 | ((cp >>  6) & 0x3F) );
-    u8c[3] = STATIC_CAST( char8_t, Mask1 | ( cp        & 0x3F) );
+    rv_u8c[0] = STATIC_CAST( char8_t, Mask4 |  (cp >> 18)         );
+    rv_u8c[1] = STATIC_CAST( char8_t, Mask1 | ((cp >> 12) & 0x3F) );
+    rv_u8c[2] = STATIC_CAST( char8_t, Mask1 | ((cp >>  6) & 0x3F) );
+    rv_u8c[3] = STATIC_CAST( char8_t, Mask1 | ( cp        & 0x3F) );
   }
   else {
     return false;

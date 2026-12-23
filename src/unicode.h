@@ -64,10 +64,10 @@
 ////////// typedefs ///////////////////////////////////////////////////////////
 
 #if !HAVE_CHAR8_T
-typedef uint8_t char8_t;                /**< Borrowed from C++20. */
+typedef uint_least8_t char8_t;          /**< Borrowed from C23. */
 #endif /* !HAVE_CHAR8_T */
 #if !HAVE_CHAR32_T
-typedef uint32_t char32_t;              /**< C11's `char32_t` */
+typedef uint_least32_t char32_t;        /**< C11's `char32_t`. */
 #endif /* !HAVE_CHAR32_T */
 
 ////////// extern functions ///////////////////////////////////////////////////
@@ -76,12 +76,12 @@ typedef uint32_t char32_t;              /**< C11's `char32_t` */
  * Encodes a Unicode code-point into UTF-8.
  *
  * @param cp The Unicode code-point to encode.
- * @param u8c A pointer to the start of a buffer to receive the UTF-8 bytes;
+ * @param rv_u8c A pointer to the start of a buffer to receive the UTF-8 bytes;
  * must be at least #UTF8_CHAR_SIZE_MAX long.  No NULL byte is appended.
  * @return Returns `true` only if \a cp is valid.
  */
 PJL_DISCARD
-bool utf32c_8c( char32_t cp, char8_t u8c[static UTF8_CHAR_SIZE_MAX] );
+bool utf32c_8c( char32_t cp, char8_t rv_u8c[static UTF8_CHAR_SIZE_MAX] );
 
 ////////// inline functions ///////////////////////////////////////////////////
 
