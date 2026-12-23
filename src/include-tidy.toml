@@ -29,7 +29,7 @@ ignore-path = true
 [pjl_config.h]
 first-include = true
 keep-include = true
-proxy = [
+proxy-includes = [
   "attribute.h",
   "config.h",
 ]
